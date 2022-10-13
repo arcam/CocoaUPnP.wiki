@@ -80,6 +80,8 @@ This is what you stream to the renderer once you have found a renderer and conne
 
      import CocoaUPnP
 
+     //EDIT - I'm finding with some m4a files, AVURLAsset.duration is 0...so I used the source file time, but it caused very inaccurate times. So I commented out item.durationInSeconds and resource.duration and the media renderer was still able to show the correct time. 
+
        struct MediaItem {
            func getMediaItem(serverUrl: String, sound: SoundFile) -> UPPMediaItem {
             let item = UPPMediaItem()
@@ -186,6 +188,7 @@ I used the same timer system as the model app.
                 if let soundUrl = sound.soundUrl {
                     do {
                         let soundData = try Data(contentsOf: soundUrl)
+                        //If the sound is .m4a, seems using mimeType "audio/mp4" works better than audio/m4a 
                         response = GCDWebServerDataResponse(data: soundData, contentType: sound.mimeType)
                     } catch {
                         completion(false)
